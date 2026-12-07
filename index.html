@@ -9,7 +9,7 @@
 <meta property="og:description" content="Winterfest Gala, Saturday, January 23, 2027 at the Piccadilly Event Center. Tickets and the season ahead.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://london-social-club.github.io/">
-<meta property="og:image" content="https://london-social-club.github.io/flyers/winterfest-gala.jpg">
+<meta property="og:image" content="https://london-social-club.github.io/flyers/winterfest-gala.jpg?v=2">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1620">
 <link rel="canonical" href="https://london-social-club.github.io/">
@@ -261,23 +261,23 @@ main:focus { outline: none; }
       notes: ["Nomad at Hinterbrook Winery", "Konzelmann Estate Winery", "Ironwood Cider House", "Limited Distilling"],
       alt: "Flyer. Niagara-on-the-Lake Ultimate Bike Wine, Spirits & Cider Tour. June 19, 2027. Get your group together. Tickets $35. Nomad at Hinterbrook Winery, Konzelmann Estate Winery, Ironwood Cider House, Limited Distilling." },
     { id: "winterfest-gala", slug: "winterfest-gala-2027", kind: "Gala", title: "Winterfest Gala",
-      when: "Saturday, January 23, 2027", short: "Sat · Jan 23, 2027", where: "Piccadilly Event Center", flyer: "winterfest-gala",
-      blurb: "A winter evening of cocktails, dinner and dancing for the 40 plus crowd at the Piccadilly Event Center.",
+      when: "Saturday, January 23, 2027", short: "Sat · Jan 23, 2027", where: "Piccadilly Event Center", flyer: "winterfest-gala", v: 2,
+      blurb: "A winter evening of cocktails, dinner and dancing for the 30 plus crowd at the Piccadilly Event Center.",
       facts: [["Date", "Saturday, January 23, 2027"], ["Location", "Piccadilly Event Center, London, Ontario"], ["Dress", "Black tie optional"]],
-      notes: ["Cocktails and dinner", "Live music and dancing", "For the 40 plus crowd", "19+ with photo ID"],
-      alt: "Flyer. London Social Club presents the Winterfest Gala, an evening of dinner and dancing for the 40 plus crowd. Cocktails and dinner, live music and dancing, meet new people. Saturday, January 23, 2027, Piccadilly Event Center, London, Ontario." },
+      notes: ["Cocktails and dinner", "Live music and dancing", "For the 30 plus crowd", "19+ with photo ID"],
+      alt: "Flyer. London Social Club presents the Winterfest Gala, an evening of dinner and dancing for the 30 plus crowd. Cocktails and dinner, live music and dancing, meet new people. Saturday, January 23, 2027, Piccadilly Event Center, London, Ontario." },
     { id: "apres-ski", slug: "apres-ski-2027", kind: "Party", title: "Après Ski",
-      when: "Saturday, February 27, 2027", short: "Sat · Feb 27, 2027", where: "London Event Center", flyer: "apres-ski",
+      when: "Saturday, February 27, 2027", short: "Sat · Feb 27, 2027", where: "London Event Center", flyer: "apres-ski", v: 2,
       blurb: "Our winter après ski party at the London Event Center.",
       facts: [["Date", "Saturday, February 27, 2027"], ["Location", "London Event Center"]],
-      notes: ["For the 40 plus crowd", "More details to be announced"],
-      alt: "Flyer. London Social Club Après Ski Party at the London Event Center. Saturday, February 27, 2027. For the 40 plus crowd." },
+      notes: ["For the 30 plus crowd", "More details to be announced"],
+      alt: "Flyer. London Social Club Après Ski Party at the London Event Center. Saturday, February 27, 2027. For the 30 plus crowd." },
     { id: "spring-gala", slug: null, kind: "Gala", title: "Spring Has Sprung Gala",
-      when: "Date to be announced", short: "To be announced", where: "Piccadilly Event Center", flyer: "spring-gala",
+      when: "Date to be announced", short: "To be announced", where: "Piccadilly Event Center", flyer: "spring-gala", v: 2,
       blurb: "A gala to welcome spring at the Piccadilly Event Center. The date will be announced here.",
       facts: [["Date", "To be announced"], ["Location", "Piccadilly Event Center, London, Ontario"]],
-      notes: ["For the 40 plus crowd", "More details to be announced"],
-      alt: "Flyer. London Social Club presents the Spring Has Sprung Gala, for the 40 plus crowd. Date to be announced. Piccadilly Event Center, London, Ontario." }
+      notes: ["For the 30 plus crowd", "More details to be announced"],
+      alt: "Flyer. London Social Club presents the Spring Has Sprung Gala, for the 30 plus crowd. Date to be announced. Piccadilly Event Center, London, Ontario." }
   ];
   var LATER = [
     { date: "To be announced", title: "Wine tastings", place: "" },
@@ -300,7 +300,8 @@ main:focus { outline: none; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function money(cents) { return "$" + (cents / 100).toFixed(2); }
   function flyerImg(ev, sizes, first) {
-    return '<img src="flyers/' + ev.flyer + '-720.jpg" srcset="flyers/' + ev.flyer + '-720.jpg 720w, flyers/' + ev.flyer + '.jpg 1080w" sizes="' + sizes + '" width="1080" height="1620" alt="' + esc(ev.alt) + '"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
+    var q = ev.v ? "?v=" + ev.v : "";
+    return '<img src="flyers/' + ev.flyer + '-720.jpg' + q + '" srcset="flyers/' + ev.flyer + '-720.jpg' + q + ' 720w, flyers/' + ev.flyer + '.jpg' + q + ' 1080w" sizes="' + sizes + '" width="1080" height="1620" alt="' + esc(ev.alt) + '"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
   }
   function setNav(name) {
     document.querySelectorAll("[data-nav]").forEach(function (a) {
