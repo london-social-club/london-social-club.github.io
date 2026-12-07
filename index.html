@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://london-social-club.github.io/">
 <meta name="theme-color" content="#1c1023">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231c1023'/%3E%3Ctext x='20' y='26' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='700' fill='%23dcb866'%3ELS%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="flyers/winterfest-gala-720.jpg" imagesrcset="flyers/winterfest-gala-720.jpg 720w, flyers/winterfest-gala.jpg 1080w" imagesizes="(min-width: 40rem) 31vw, 84vw">
+<script>if(!/^#(tickets|gala|event-|thanks)/.test(location.hash)){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="flyers/fun-run-720.jpg";l.imageSrcset="flyers/fun-run-720.jpg 720w, flyers/fun-run.jpg 1080w";l.imageSizes="(min-width: 40rem) 31vw, 84vw";document.head.appendChild(l);}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Playfair+Display:wght@500;700&display=swap">
@@ -113,6 +113,8 @@ main:focus { outline: none; }
 .poster .art img, .sheet img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .poster .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs) var(--space-sm); min-height: 3rem; }
 .poster .under .when { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.poster { container-type: inline-size; }
+@container (max-width: 17.5rem) { .poster .under { flex-direction: column; align-items: flex-start; } }
 
 /* ---------- opening statement ---------- */
 .opening { padding-block: var(--space-lg) var(--space-2xl); display: grid; gap: var(--space-md); max-width: 46rem; }
@@ -195,9 +197,11 @@ main:focus { outline: none; }
 @media (min-width: 40rem) {
   .wrap { padding-inline: clamp(1.5rem, 4vw, 2.5rem); }
   .posters { padding-block: var(--space-lg) var(--space-xl); }
-  /* three posters side by side; on a short laptop screen they shrink so all three show whole */
-  .poster-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); overflow: visible; margin-inline: auto; margin-top: 0; padding-inline: 0; padding-block: 0; max-width: max(41rem, calc((100vh - 13.5rem) * 2 + 3rem)); }
-  .poster { flex: none; }
+  /* three posters across; on a short laptop screen they shrink so a whole row shows. A last row of two sits centred. */
+  .poster-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); overflow: visible; margin-inline: auto; margin-top: 0; padding-inline: 0; padding-block: 0; max-width: max(41rem, calc((100vh - 13.5rem) * 2 + 3rem)); }
+  .poster { flex: none; grid-column: span 2; }
+  .poster:nth-child(3n + 1):nth-last-child(2) { grid-column: 2 / span 2; }
+  .poster:nth-child(3n + 1):last-child { grid-column: 3 / span 2; }
   .row { grid-template-columns: 13rem minmax(0, 1fr) auto; align-items: baseline; }
   .row .date { grid-row: 1 / span 2; padding-top: 0.6em; }
   .row .act { grid-column: 3; grid-row: 1 / span 2; padding-top: 0; align-self: center; }
@@ -244,6 +248,18 @@ main:focus { outline: none; }
      Content. Every fact here came from the club: names, dates, venues.
   ------------------------------------------------------------------ */
   var EVENTS = [
+    { id: "fun-run", slug: null, tix: false, kind: "Run", title: "Summer Fun Run",
+      when: "First Saturday of every month", under: "From May 1, 2027", short: "From May 1, 2027", where: "First Saturday of every month · 9:00 AM · Starts in front of Stone Cottage", flyer: "fun-run",
+      blurb: "A fun run on the first Saturday of every month, starting May 1, 2027. 9:00 AM, starting in front of Stone Cottage.",
+      facts: [["Date", "First Saturday of every month, starting May 1, 2027"], ["Time", "9:00 AM"], ["Start", "In front of Stone Cottage"], ["Hosted by", "London Social"]],
+      notes: ["Prizes given to top three finishers and top three best costumes", "3 Aid Stations will be positioned along the course with fruit, water, and Powerade", "10K: $20 entry fee", "5K: $15 entry fee", "2K: $10 entry fee"],
+      alt: "Flyer. Summer Fun Run. First Saturday of every month starting May 1, 2027, 9:00 AM, starts in front of Stone Cottage. Hosted by London Social. Prizes given to top three finishers and top three best costumes! 3 Aid Stations will be positioned along the course with fruit, water, and Powerade. Put on your running shoes and join us for these events: 10K: $20 entry fee. 5K: $15 entry fee. 2K: $10 entry fee." },
+    { id: "bike-wine-tour", slug: null, tix: false, kind: "Tour", title: "Bike Wine Tour",
+      when: "Saturday, June 19, 2027", short: "Sat · Jun 19, 2027", where: "Niagara-on-the-Lake", flyer: "bike-wine-tour",
+      blurb: "The Niagara-on-the-Lake Ultimate Bike Wine, Spirits & Cider Tour. Get your group together.",
+      facts: [["Date", "Saturday, June 19, 2027"], ["Location", "Niagara-on-the-Lake"], ["Tickets", "$35"]],
+      notes: ["Nomad at Hinterbrook Winery", "Konzelmann Estate Winery", "Ironwood Cider House", "Limited Distilling"],
+      alt: "Flyer. Niagara-on-the-Lake Ultimate Bike Wine, Spirits & Cider Tour. June 19, 2027. Get your group together. Tickets $35. Nomad at Hinterbrook Winery, Konzelmann Estate Winery, Ironwood Cider House, Limited Distilling." },
     { id: "winterfest-gala", slug: "winterfest-gala-2027", kind: "Gala", title: "Winterfest Gala",
       when: "Saturday, January 23, 2027", short: "Sat · Jan 23, 2027", where: "Piccadilly Event Center", flyer: "winterfest-gala",
       blurb: "A winter evening of cocktails, dinner and dancing for the 40 plus crowd at the Piccadilly Event Center.",
@@ -264,7 +280,6 @@ main:focus { outline: none; }
       alt: "Flyer. London Social Club presents the Spring Has Sprung Gala, for the 40 plus crowd. Date to be announced. Piccadilly Event Center, London, Ontario." }
   ];
   var LATER = [
-    { date: "Saturdays from May", title: "Fun runs", place: "Every Saturday at 9:00 AM · Springbank Park" },
     { date: "To be announced", title: "Wine tastings", place: "" },
     { date: "To be announced", title: "Pottery classes", place: "" },
     { date: "To be announced", title: "Supper club", place: "" },
@@ -272,6 +287,8 @@ main:focus { outline: none; }
     { date: "To be announced", title: "Club trivia", place: "" }
   ];
   var BY_ID = Object.create(null); EVENTS.forEach(function (e) { BY_ID[e.id] = e; });
+  /* The season list runs in date order, whatever order the flyers are shown in. */
+  var SEASON = ["winterfest-gala", "apres-ski", "spring-gala", "fun-run", "bike-wine-tour"].map(function (id) { return BY_ID[id]; });
 
   /* Tickets are sold through the same ticket system as The Belfort. */
   var API = "https://thebelfort.net/api";
@@ -336,6 +353,7 @@ main:focus { outline: none; }
   function tixMessage(text) { return tixShell('<p class="muted" role="status">' + esc(text) + '</p>'); }
 
   async function mountTickets(ev, slot, token) {
+    if (!slot) return;
     if (!ev.slug) { slot.innerHTML = tixMessage("Date to be announced."); return; }
     var slow = setTimeout(function () { if (token.live) slot.innerHTML = tixMessage("Checking tickets…"); }, 400);
     var sale = await loadSale(ev);
@@ -430,7 +448,7 @@ main:focus { outline: none; }
         EVENTS.map(function (ev, i) {
           return '<div class="poster">' +
             '<a class="art" href="#event-' + ev.id + '">' + flyerImg(ev, "(min-width: 40rem) 31vw, 84vw", i === 0) + '</a>' +
-            '<div class="under"><span class="when">' + esc(ev.slug ? ev.when.replace(/^Saturday, /, "Sat, ") : ev.when) + '</span>' +
+            '<div class="under"><span class="when">' + esc((ev.under || ev.when).replace(/^Saturday, /, "Sat, ")) + '</span>' +
               (ev.slug ? '<a class="btn btn-gold" href="#tickets-' + ev.id + '">Tickets</a>' : '<a class="btn btn-line" href="#event-' + ev.id + '">Details</a>') +
             '</div></div>';
         }).join("") +
@@ -441,7 +459,7 @@ main:focus { outline: none; }
         '<div class="acts"><a class="btn btn-gold" href="#tickets">Buy tickets</a><a class="btn btn-line" href="#season" id="to-season">See the season</a></div>' +
       '</div></section>' +
       '<section class="wrap season" id="season" aria-labelledby="season-h"><h2 id="season-h">The season</h2>' +
-        EVENTS.map(function (ev) {
+        SEASON.map(function (ev) {
           return '<div class="row"><div class="date">' + esc(ev.short) + '</div>' +
             '<h3><a href="#event-' + ev.id + '">' + esc(ev.title) + '</a></h3>' +
             '<div class="place">' + esc(ev.where) + '</div>' +
@@ -461,6 +479,7 @@ main:focus { outline: none; }
   function renderEvent(id, tixFirst) {
     var ev = BY_ID[id];
     if (!ev) { history.replaceState(null, "", location.pathname + location.search); renderHome(); return; }
+    if (ev.tix === false) tixFirst = false;
     setNav(tixFirst ? "tickets" : "home"); document.title = ev.title + " · London Social Club";
     view.innerHTML =
       '<div class="wrap back"><a href="#">← All events</a></div>' +
@@ -469,9 +488,9 @@ main:focus { outline: none; }
         '<div class="info">' +
           '<div><p class="caps">' + esc(ev.kind) + '</p><h1>' + esc(ev.title) + '</h1></div>' +
           '<p class="blurb">' + esc(ev.blurb) + '</p>' +
-          '<div id="tix-slot"></div>' +
+          (ev.tix === false ? '' : '<div id="tix-slot"></div>') +
           '<dl class="facts">' + ev.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join("") + '</dl>' +
-          '<ul class="notes">' + ev.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>' +
+          (ev.notes.length ? '<ul class="notes">' + ev.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>' : '') +
         '</div>' +
       '</div>';
     mountTickets(ev, document.getElementById("tix-slot"), token);
